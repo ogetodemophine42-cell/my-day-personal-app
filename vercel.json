@@ -7,11 +7,16 @@
     { "src": "sw.js", "use": "@vercel/static" },
     { "src": "manifest.webmanifest", "use": "@vercel/static" },
     { "src": "icon.svg", "use": "@vercel/static" },
+    { "src": "personal.html", "use": "@vercel/static" },
+    { "src": "personal.css", "use": "@vercel/static" },
+    { "src": "personal.js", "use": "@vercel/static" },
+    { "src": "personal.webmanifest", "use": "@vercel/static" },
     { "src": "assets/**", "use": "@vercel/static" }
   ],
   "routes": [
     { "src": "/api/(.*)", "dest": "/api/index" },
     { "handle": "filesystem" },
+    { "src": "/personal.html", "dest": "/personal.html" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
