@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { MongoClient, ObjectId } = require('mongodb');
 
 const root = __dirname;
@@ -11,7 +12,8 @@ const collections = {
   prayerRequests: 'prayerRequests',
   announcements: 'announcements',
   directory: 'directory',
-  sermonsEvents: 'sermonsEvents'
+  sermonsEvents: 'sermonsEvents',
+  personalApp: 'personalApp'
 };
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -24,6 +26,9 @@ const types = {
 
 let client;
 let db;
+
+const sessionCookieName = 'my_day_session';
+const sessionLifetimeMs = 30 * 24 * 60 * 60 * 1000;
 
 async function connectMongo() {
   if (!mongoUri) throw new Error('MONGODB_URI is not configured');
@@ -44,11 +49,117 @@ async function readJson(req) {
   return JSON.parse(body);
 }
 
+function parseCookies(req) {
+  return Object.fromEntries((req.headers.cookie || '').split(';').map(part => part.trim().split('=')).filter(pair => pair[0]).map(pair => [pair[0], decodeURIComponent(pair.slice(1).join('='))]));
+}
+
+function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${hash}`;
+}
+
+function verifyPassword(password, stored) {
+  const [salt, expected] = String(stored || '').split(':');
+  if (!salt || !expected) return false;
+  const actual = crypto.scryptSync(password, salt, 64);
+  const expectedBuffer = Buffer.from(expected, 'hex');
+  return expectedBuffer.length === actual.length && crypto.timingSafeEqual(actual, expectedBuffer);
+}
+
+function cookieToken(req) {
+  return parseCookies(req)[sessionCookieName];
+}
+
+function sessionTokenHash(token) {
+  return crypto.createHash('sha256').update(token).digest('hex');
+}
+
+async function currentUser(req) {
+  const token = cookieToken(req);
+  if (!token || !db) return null;
+  const session = await db.collection('sessions').findOne({ tokenHash: sessionTokenHash(token), expiresAt: { $gt: new Date() } });
+  if (!session) return null;
+  return db.collection('users').findOne({ _id: session.userId });
+}
+
+async function createSession(res, userId) {
+  const token = crypto.randomBytes(32).toString('hex');
+  await db.collection('sessions').insertOne({
+    tokenHash: sessionTokenHash(token),
+    userId,
+    expiresAt: new Date(Date.now() + sessionLifetimeMs),
+    createdAt: new Date()
+  });
+  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  res.setHeader('Set-Cookie', `${sessionCookieName}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${Math.floor(sessionLifetimeMs / 1000)}${secure}`);
+}
+
+async function handleAuth(req, res, url) {
+  if (!db) return sendJson(res, 503, { error: 'MongoDB is not configured or unavailable' });
+  const users = db.collection('users');
+  const sessions = db.collection('sessions');
+
+  if (url.pathname === '/api/auth/me') {
+    const user = await currentUser(req);
+    return sendJson(res, 200, user ? { id: user._id.toString(), email: user.email } : null);
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/auth/logout') {
+    const token = cookieToken(req);
+    if (token) await sessions.deleteOne({ tokenHash: sessionTokenHash(token) });
+    res.setHeader('Set-Cookie', `${sessionCookieName}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`);
+    return sendJson(res, 200, { ok: true });
+  }
+
+  if (req.method !== 'POST' || !['/api/auth/register', '/api/auth/login'].includes(url.pathname)) return false;
+  const body = await readJson(req);
+  const email = String(body.email || '').trim().toLowerCase();
+  const password = String(body.password || '');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return sendJson(res, 400, { error: 'A valid email is required' });
+  if (password.length < 8) return sendJson(res, 400, { error: 'Password must be at least 8 characters' });
+
+  if (url.pathname === '/api/auth/register') {
+    if (await users.findOne({ email })) return sendJson(res, 409, { error: 'An account with that email already exists' });
+    const result = await users.insertOne({ email, passwordHash: hashPassword(password), createdAt: new Date() });
+    await createSession(res, result.insertedId);
+    return sendJson(res, 201, { id: result.insertedId.toString(), email });
+  }
+
+  const user = await users.findOne({ email });
+  if (!user || !verifyPassword(password, user.passwordHash)) return sendJson(res, 401, { error: 'Invalid email or password' });
+  await createSession(res, user._id);
+  return sendJson(res, 200, { id: user._id.toString(), email: user.email });
+}
+
 async function handleApi(req, res, url) {
   if (!db) return sendJson(res, 503, { error: 'MongoDB is not configured or unavailable' });
 
+  if (url.pathname.startsWith('/api/auth/')) {
+    const handled = await handleAuth(req, res, url);
+    if (handled !== false) return;
+  }
+
   const parts = url.pathname.split('/').filter(Boolean);
   const collectionName = parts[1];
+  if (collectionName === 'personalApp') {
+    const user = await currentUser(req);
+    if (!user) return sendJson(res, 401, { error: 'Sign in required' });
+    const collection = db.collection(collections.personalApp);
+    if (req.method === 'GET') {
+      const snapshot = await collection.findOne({ userId: user._id });
+      return sendJson(res, 200, snapshot ? snapshot.data || {} : {});
+    }
+    if (req.method === 'POST') {
+      const body = await readJson(req);
+      await collection.updateOne(
+        { userId: user._id },
+        { $set: { userId: user._id, data: body, updatedAt: new Date() } },
+        { upsert: true }
+      );
+      return sendJson(res, 200, body);
+    }
+  }
   if (!Object.prototype.hasOwnProperty.call(collections, collectionName)) {
     return sendJson(res, 404, { error: 'Unknown collection' });
   }

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4f46e5">
+  <title>My Day — Personal Life App</title>
+  <link rel="manifest" href="personal.webmanifest">
+  <link rel="stylesheet" href="personal.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="app-brand" href="personal.html"><span>MD</span><strong>My Day</strong></a>
+    <nav aria-label="Personal app navigation">
+      <button class="nav-item active" data-view="dashboard">Overview</button>
+      <button class="nav-item" data-view="tasks">Tasks</button>
+      <button class="nav-item" data-view="habits">Habits</button>
+      <button class="nav-item" data-view="calendar">Calendar</button>
+      <button class="nav-item" data-view="journal">Journal</button>
+      <button class="nav-item" data-view="budget">Budget</button>
+      <button class="nav-item" data-view="health">Health</button>
+      <button class="nav-item" data-view="goals">Goals</button>
+    </nav>
+    <a class="church-link" href="index.html">← Church app</a>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div><p id="todayLabel"></p><h1 id="pageTitle">Good day</h1></div>
+      <div class="top-actions">
+        <button id="accountButton" class="secondary-button" type="button">Sign in</button>
+        <button id="syncButton" class="secondary-button" type="button">Sync</button>
+        <button id="exportButton" class="secondary-button" type="button">Export</button>
+        <button id="importButton" class="secondary-button" type="button">Import</button>
+        <input id="importFile" type="file" accept="application/json" hidden>
+        <button id="themeButton" class="secondary-button" type="button">Dark mode</button>
+      </div>
+    </header>
+    <p id="storageStatus" class="storage-status" role="status">Local storage enabled</p>
+    <section id="authPanel" class="auth-panel" aria-label="Account">
+      <button id="authClose" class="auth-close" type="button" aria-label="Close">×</button>
+      <h2 id="authTitle">Sign in</h2>
+      <form id="authForm" class="auth-form">
+        <input name="email" type="email" autocomplete="email" required placeholder="Email address">
+        <input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Password (8+ characters)">
+        <button class="primary-button" type="submit">Continue</button>
+        <p id="authStatus" class="auth-status" role="status"></p>
+      </form>
+      <button id="authMode" class="text-button" type="button">Create an account</button>
+      <button id="authLogout" class="secondary-button" type="button" hidden>Sign out</button>
+    </section>
+
+    <section id="dashboard" class="view active">
+      <div class="stats" id="stats"></div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-heading"><h2>Today’s tasks</h2><button class="text-button" data-open="tasks">View all</button></div><div id="todayTasks"></div></article>
+        <article class="panel"><div class="panel-heading"><h2>Habits</h2><button class="text-button" data-open="habits">Manage</button></div><div id="todayHabits"></div></article>
+        <article class="panel wide"><div class="panel-heading"><h2>Upcoming</h2><button class="text-button" data-open="calendar">Calendar</button></div><div id="upcoming"></div></article>
+      </div>
+    </section>
+
+    <section id="tasks" class="view">
+      <article class="panel">
+        <form id="taskForm" class="inline-form">
+          <input name="title" required placeholder="Add a task">
+          <input name="date" type="date">
+          <button class="primary-button" type="submit">Add task</button>
+        </form>
+        <div id="taskList" class="item-list"></div>
+      </article>
+    </section>
+
+    <section id="habits" class="view">
+      <article class="panel">
+        <form id="habitForm" class="inline-form"><input name="title" required placeholder="Add a daily habit"><button class="primary-button" type="submit">Add habit</button></form>
+        <div id="habitList" class="item-list"></div>
+      </article>
+    </section>
+
+    <section id="calendar" class="view">
+      <article class="panel">
+        <form id="eventForm" class="inline-form"><input name="title" required placeholder="Event or reminder"><input name="date" type="datetime-local" required><button class="primary-button" type="submit">Add</button></form>
+        <div id="eventList" class="item-list"></div>
+      </article>
+    </section>
+
+    <section id="journal" class="view">
+      <article class="panel">
+        <form id="journalForm" class="journal-form"><input name="title" required placeholder="Journal title"><textarea name="entry" required rows="8" placeholder="How was your day?"></textarea><button class="primary-button" type="submit">Save entry</button></form>
+        <div id="journalList" class="item-list"></div>
+      </article>
+    </section>
+
+    <section id="budget" class="view">
+      <article class="panel">
+        <form id="expenseForm" class="inline-form"><input name="title" required placeholder="Expense or income"><input name="amount" type="number" step="0.01" required placeholder="Amount"><select name="type"><option value="expense">Expense</option><option value="income">Income</option></select><button class="primary-button" type="submit">Add</button></form>
+        <div id="budgetSummary" class="budget-summary"></div>
+        <div id="expenseList" class="item-list"></div>
+      </article>
+    </section>
+
+    <section id="health" class="view">
+      <article class="panel">
+        <form id="healthForm" class="inline-form"><input name="metric" required placeholder="Metric (e.g. Sleep)"><input name="value" required placeholder="Value (e.g. 7.5 hours)"><button class="primary-button" type="submit">Log</button></form>
+        <div id="healthList" class="item-list"></div>
+      </article>
+    </section>
+
+    <section id="goals" class="view">
+      <article class="panel">
+        <form id="goalForm" class="inline-form"><input name="title" required placeholder="Add a goal"><input name="target" type="number" min="1" value="100" aria-label="Target"><button class="primary-button" type="submit">Add goal</button></form>
+        <div id="goalList" class="item-list"></div>
+      </article>
+    </section>
+  </main>
+  <script src="personal.js"></script>
+</body>
+</html>

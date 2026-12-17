@@ -18,7 +18,8 @@
     <button id="drawerClose" class="drawer-close" aria-label="Close menu">×</button>
     <a href="#home">Home</a><a href="#sermons">Sermons</a><a href="#events">Events</a>
     <a href="#give">Give / Offering</a><a href="#prayer">Prayer Request</a>
-    <a href="#directory">Church Directory</a><a href="#live">Live</a><a href="#visit">Visit Us</a><a href="#admin">Admin</a>
+    <a href="#directory">Church Directory</a><a href="#live">Live</a><a href="#visit">Visit Us</a><a href="#login">Login</a><a href="#admin">Admin</a>
+    <a href="personal.html">My Day — Personal App</a>
   </nav>
   <div id="scrim" class="scrim"></div>
   <main id="app"></main>
@@ -51,7 +52,10 @@
 
   <template id="sermonsTemplate">
     <section class="page-head"><p class="eyebrow">Messages</p><h1>Sermons &amp; Media</h1></section>
-    <section class="section"><div id="sermonsList" class="stack-list"></div></section>
+    <section class="section">
+      <div class="media-location-note"><strong>Where to add church media</strong><p>Put photos in <code>assets/images/</code> and videos in <code>assets/videos/</code>, or enter approved media URLs in Content Admin. Sermon links can be added to the Sermons page configuration.</p></div>
+      <div id="sermonsList" class="stack-list"></div>
+    </section>
   </template>
 
   <template id="eventsTemplate">
@@ -64,8 +68,12 @@
     <section class="section">
       <div class="giving-highlight">
         <span>Mobile Money</span><h2>M-Pesa</h2><p>Send offering to:</p>
+        <div class="paybill-details">
+          <div><small>Paybill</small><strong>247247</strong></div>
+          <div><small>Account number</small><strong>0793294417</strong></div>
+        </div>
         <button id="copyNumber" class="phone-number">0793 294 417 <small>Copy number</small></button>
-        <ol><li>Open M-Pesa on your phone.</li><li>Select <strong>Send Money</strong> and enter the number above.</li><li>Enter the offering amount and confirm.</li><li>Use an offering purpose approved by the church.</li></ol>
+        <ol><li>Open M-Pesa on your phone.</li><li>Select <strong>Lipa na M-Pesa &gt; Paybill</strong>.</li><li>Enter business number <strong>247247</strong>.</li><li>Enter account number <strong>0793294417</strong>.</li><li>Enter the offering amount and confirm.</li></ol>
         <p class="verification-note">Verify the recipient name shown by M-Pesa before completing payment. Contact church leadership to confirm if needed.</p>
       </div>
       <h2 class="subhead">Other ways to give</h2>
@@ -96,14 +104,46 @@
 
   <template id="liveTemplate">
     <section class="page-head"><p class="eyebrow">Worship together</p><h1>Live Broadcast</h1></section>
-    <section class="section narrow"><div class="live-placeholder"><span>LIVE</span><h2>No broadcast configured</h2><p>Add the church’s approved YouTube, Facebook, or streaming link.</p></div></section>
+    <section class="section narrow">
+      <div class="media-location-note"><strong>Where to add a live video</strong><p>Add the approved YouTube, Facebook or streaming URL in the Live Broadcast configuration in Content Admin.</p></div>
+      <div class="live-placeholder"><span>LIVE</span><h2>No broadcast configured</h2><p>Add the church’s approved YouTube, Facebook, or streaming link.</p></div>
+    </section>
   </template>
 
   <template id="visitTemplate">
     <section class="page-head"><p class="eyebrow">Come worship with us</p><h1>Visit Voi Central</h1></section>
-    <section class="section visit-grid">
-      <article class="info-card"><h2>Service times</h2><p><strong>Saturday Sabbath Services</strong><br>Sabbath School — 8:30 AM<br>Divine Service — 11:00 AM</p><p class="fine">Please confirm current times with the church office.</p></article>
-      <article class="info-card"><h2>Location</h2><p>Voi, Taita Taveta County, Kenya</p><p>Exact address and directions should be confirmed with the church office.</p></article>
+    <section class="section">
+      <div class="visit-grid">
+        <article class="info-card"><h2>Service times</h2><p><strong>Saturday Sabbath Services</strong><br>Sabbath School — 8:30 AM<br>Divine Service — 11:00 AM</p><p class="fine">Please confirm current times with the church office.</p></article>
+        <article class="info-card"><h2>Location</h2><p>Voi, Taita Taveta County, Kenya</p><p>Exact address and directions should be confirmed with the church office.</p></article>
+      </div>
+
+      <div class="church-details">
+        <article class="info-card">
+          <h2>Church leaders</h2>
+          <p class="details-placeholder">Leader names and roles will be added later.</p>
+        </article>
+        <article class="info-card">
+          <h2>Sub-churches</h2>
+          <p class="details-placeholder">Sub-church names and locations will be added later.</p>
+        </article>
+      </div>
+
+      <div class="clubs-section">
+        <h2>Church clubs</h2>
+        <div class="club-grid">
+          <details class="club-card"><summary><strong>Beginner</strong></summary><p>For young children beginning their church journey.</p><small>Meeting details: to be confirmed</small></details>
+          <details class="club-card"><summary><strong>Adventurer</strong></summary><p>Building character, faith and life skills through age-appropriate activities.</p><small>Meeting details: to be confirmed</small></details>
+          <details class="club-card"><summary><strong>Pathfinder</strong></summary><p>Learning, serving and growing together through club activities and fellowship.</p><small>Meeting details: to be confirmed</small></details>
+          <details class="club-card"><summary><strong>Ambassadors</strong></summary><p>Equipping young people for leadership, service and spiritual growth.</p><small>Meeting details: to be confirmed</small></details>
+          <details class="club-card"><summary><strong>Youth</strong></summary><p>Fellowship, worship and outreach for young people.</p><small>Meeting details: to be confirmed</small></details>
+          <details class="club-card"><summary><strong>Young Adults</strong></summary><p>Community and spiritual growth for young adults.</p><small>Meeting details: to be confirmed</small></details>
+          <details class="club-card"><summary><strong>Master Guide</strong></summary><p>Leadership development and mentoring for youth ministry.</p><small>Meeting details: to be confirmed</small></details>
+          <details class="club-card"><summary><strong>Choir</strong></summary><p>Using music to support worship and church outreach.</p><small>Meeting details: to be confirmed</small></details>
+          <details class="club-card"><summary><strong>Health Ministry</strong></summary><p>Promoting practical wellness and community health awareness.</p><small>Meeting details: to be confirmed</small></details>
+          <details class="club-card"><summary><strong>Community Outreach</strong></summary><p>Organizing service projects and meeting community needs.</p><small>Meeting details: to be confirmed</small></details>
+        </div>
+      </div>
     </section>
   </template>
 
@@ -114,6 +154,47 @@
         <label>Announcement title<input name="title" required></label><label>Message<textarea name="message" required rows="4"></textarea></label>
         <button class="button" type="submit">Add announcement</button>
       </form><div id="adminAnnouncements" class="stack-list"></div>
+
+      <section class="media-admin">
+        <h2>Church pictures and videos</h2>
+        <p>For permanent public media, place approved files in <code>assets/images/</code> or <code>assets/videos/</code> and reference the resulting URL, or connect a secure upload backend.</p>
+        <div class="media-location-grid">
+          <article><h3>Pictures</h3><p>Folder: <code>assets/images/</code></p><p>Example URL: <code>/assets/images/church.jpg</code></p></article>
+          <article><h3>Videos</h3><p>Folder: <code>assets/videos/</code></p><p>Example URL: <code>/assets/videos/sabbath.mp4</code></p></article>
+        </div>
+        <form id="mediaPreviewForm" class="form-card">
+          <label>Picture preview<input id="picturePreviewInput" type="file" accept="image/*"></label>
+          <div id="picturePreview" class="media-preview"></div>
+          <label>Video preview<input id="videoPreviewInput" type="file" accept="video/*"></label>
+          <div id="videoPreview" class="media-preview"></div>
+          <p class="fine">Previews stay on this browser device and are not uploaded or published.</p>
+        </form>
+      </section>
+    </section>
+  </template>
+  <template id="loginTemplate">
+    <section class="login-page">
+      <div class="login-card">
+        <div class="login-brand" aria-hidden="true">VC</div>
+        <p class="eyebrow">Voi Central SDA Church</p>
+        <h1>Welcome back</h1>
+        <p class="login-intro">Sign in to continue.</p>
+        <form id="loginForm" class="login-form">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <label for="loginPassword">Password</label>
+          <div class="password-field">
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button id="togglePassword" type="button" aria-label="Show password">Show</button>
+          </div>
+          <div class="login-options">
+            <label class="remember-option"><input name="remember" type="checkbox"> Remember me</label>
+            <a href="#prayer">Forgot password?</a>
+          </div>
+          <button class="button login-submit" type="submit">Sign in</button>
+          <p id="loginStatus" class="form-status login-status" role="status"></p>
+        </form>
+      </div>
     </section>
   </template>
   <script src="app.js"></script>

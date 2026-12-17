@@ -16,8 +16,24 @@ function render(page){
   if(page==='prayer')setupPrayer();
   if(page==='directory')setupDirectory();
   if(page==='admin')setupAdmin();
+  if(page==='login')setupLogin();
   if(page==='sermons'||page==='events')setupContent(page);
   document.title=page==='home'?'Voi Central SDA Church':`${page[0].toUpperCase()+page.slice(1)} · Voi Central SDA Church`;
+}
+function setupLogin(){
+  const form=document.querySelector('#loginForm');
+  const password=document.querySelector('#loginPassword');
+  const toggle=document.querySelector('#togglePassword');
+  toggle.addEventListener('click',()=>{
+    const show=password.type==='password';
+    password.type=show?'text':'password';
+    toggle.textContent=show?'Hide':'Show';
+    toggle.setAttribute('aria-label',show?'Hide password':'Show password');
+  });
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    document.querySelector('#loginStatus').textContent='Demo login submitted. Connect authentication to sign in securely.';
+  });
 }
 function setupGive(){
   document.querySelector('#copyNumber').addEventListener('click',async event=>{
@@ -87,6 +103,32 @@ function setupAdmin(){
     }
     event.currentTarget.reset();
     load();
+  });
+  setupMediaPreview();
+}
+function setupMediaPreview(){
+  const pictureInput=document.querySelector('#picturePreviewInput');
+  const videoInput=document.querySelector('#videoPreviewInput');
+  const picturePreview=document.querySelector('#picturePreview');
+  const videoPreview=document.querySelector('#videoPreview');
+  if(!pictureInput||!videoInput||!picturePreview||!videoPreview)return;
+  pictureInput.addEventListener('change',()=>{
+    picturePreview.replaceChildren();
+    const file=pictureInput.files?.[0];
+    if(!file)return;
+    const image=document.createElement('img');
+    image.src=URL.createObjectURL(file);
+    image.alt=file.name;
+    picturePreview.append(image);
+  });
+  videoInput.addEventListener('change',()=>{
+    videoPreview.replaceChildren();
+    const file=videoInput.files?.[0];
+    if(!file)return;
+    const video=document.createElement('video');
+    video.src=URL.createObjectURL(file);
+    video.controls=true;
+    videoPreview.append(video);
   });
 }
 function setupContent(page){

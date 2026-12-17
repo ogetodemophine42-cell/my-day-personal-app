@@ -1,5 +1,8 @@
-const CACHE = 'voi-central-v2';
-const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'mantissa-app-v3';
+const ASSETS = [
+  './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
+  './personal.html', './personal.css', './personal.js', './personal.webmanifest', './icon.svg'
+];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -20,7 +23,9 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).catch(() => caches.match('./index.html')));
+    event.respondWith(fetch(event.request).catch(() =>
+      caches.match(url.pathname.endsWith('/personal.html') ? './personal.html' : './index.html')
+    ));
     return;
   }
 
