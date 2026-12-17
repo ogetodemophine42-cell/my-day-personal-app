@@ -1,0 +1,12 @@
+{
+  "name":"Voi Central SDA Church",
+  "short_name":"Voi Central",
+  "description":"Church news, sermons, events, giving and prayer",
+  "start_url":"./",
+  "scope":"./",
+  "id":"./",
+  "display":"standalone",
+  "background_color":"#ffffff",
+  "theme_color":"#173f73",
+  "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

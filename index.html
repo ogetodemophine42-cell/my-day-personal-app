@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173f73">
+  <meta name="description" content="Voi Central SDA Church">
+  <title>Voi Central SDA Church</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="menuButton" class="icon-button" aria-label="Open menu">☰</button>
+    <div class="brand"><div class="brand-mark">VC</div><div><strong>Voi Central</strong><small>Seventh-day Adventist Church</small></div></div>
+  </header>
+  <nav id="drawer" class="drawer" aria-label="Main navigation">
+    <button id="drawerClose" class="drawer-close" aria-label="Close menu">×</button>
+    <a href="#home">Home</a><a href="#sermons">Sermons</a><a href="#events">Events</a>
+    <a href="#give">Give / Offering</a><a href="#prayer">Prayer Request</a>
+    <a href="#directory">Church Directory</a><a href="#live">Live</a><a href="#visit">Visit Us</a><a href="#admin">Admin</a>
+  </nav>
+  <div id="scrim" class="scrim"></div>
+  <main id="app"></main>
+  <nav class="bottom-nav" aria-label="Quick navigation">
+    <a href="#home">⌂<span>Home</span></a><a href="#sermons">♫<span>Sermons</span></a>
+    <a class="give-tab" href="#give">♥<span>Give</span></a><a href="#events">▣<span>Events</span></a>
+  </nav>
+
+  <template id="homeTemplate">
+    <section class="hero">
+      <p class="eyebrow">Welcome to Voi Central SDA Church</p>
+      <h1>Growing in faith.<br>Serving with love.</h1>
+      <p>Join us as we worship, fellowship, study God's Word, and serve our community.</p>
+      <div class="hero-actions"><a class="button" href="#visit">Plan a visit</a><a class="button button-light" href="#live">Watch live</a></div>
+    </section>
+    <section class="section">
+      <div class="section-heading"><p class="eyebrow">What’s happening</p><h2>Church news</h2></div>
+      <div class="card-grid">
+        <article class="news-card"><small>Every Sabbath</small><h3>Sabbath Worship</h3><p>Join us for Sabbath School and Divine Service.</p></article>
+        <article class="news-card"><small>Upcoming</small><h3>Community Outreach</h3><p>Details for the next community service activity will be announced by the church.</p></article>
+        <article class="news-card"><small>Weekly</small><h3>Prayer Ministry</h3><p>Share a request and allow the church prayer team to stand with you.</p></article>
+      </div>
+    </section>
+    <section class="section action-grid">
+      <a class="action-card" href="#give"><span>♥</span><div><strong>Give an offering</strong><small>Support God's work</small></div></a>
+      <a class="action-card" href="#prayer"><span>✦</span><div><strong>Prayer request</strong><small>We are here to pray</small></div></a>
+      <a class="action-card" href="#sermons"><span>▶</span><div><strong>Watch sermons</strong><small>Listen and be encouraged</small></div></a>
+    </section>
+  </template>
+
+  <template id="sermonsTemplate">
+    <section class="page-head"><p class="eyebrow">Messages</p><h1>Sermons &amp; Media</h1></section>
+    <section class="section"><div id="sermonsList" class="stack-list"></div></section>
+  </template>
+
+  <template id="eventsTemplate">
+    <section class="page-head"><p class="eyebrow">Community</p><h1>Upcoming Events</h1></section>
+    <section class="section"><div id="eventsList" class="stack-list"></div></section>
+  </template>
+
+  <template id="giveTemplate">
+    <section class="page-head give-head"><p class="eyebrow">Stewardship</p><h1>Give an Offering</h1><p>Your giving supports ministry and community outreach.</p></section>
+    <section class="section">
+      <div class="giving-highlight">
+        <span>Mobile Money</span><h2>M-Pesa</h2><p>Send offering to:</p>
+        <button id="copyNumber" class="phone-number">0793 294 417 <small>Copy number</small></button>
+        <ol><li>Open M-Pesa on your phone.</li><li>Select <strong>Send Money</strong> and enter the number above.</li><li>Enter the offering amount and confirm.</li><li>Use an offering purpose approved by the church.</li></ol>
+        <p class="verification-note">Verify the recipient name shown by M-Pesa before completing payment. Contact church leadership to confirm if needed.</p>
+      </div>
+      <h2 class="subhead">Other ways to give</h2>
+      <div class="payment-grid">
+        <article><h3>Card</h3><p>A secure card payment gateway must be configured by the church.</p><button class="button button-outline" disabled>Gateway not configured</button></article>
+        <article><h3>Bank Transfer</h3><p>Confirmed bank account details must be supplied by the church.</p><button id="bankInfo" class="button button-outline">View instructions</button></article>
+        <article><h3>PayPal</h3><p>A verified PayPal account or payment link must be supplied by the church.</p><button class="button button-outline" disabled>Link not configured</button></article>
+        <article><h3>Cash / Cheque</h3><p>Use church service or authorized church office procedures. A cheque should be payable to Voi Central SDA Church.</p></article>
+      </div>
+    </section>
+  </template>
+
+  <template id="prayerTemplate">
+    <section class="page-head"><p class="eyebrow">We care</p><h1>Prayer Request</h1></section>
+    <section class="section narrow"><form id="prayerForm" class="form-card">
+      <label>Name (optional)<input name="name" autocomplete="name"></label>
+      <label>Phone or email (optional)<input name="contact"></label>
+      <label>Prayer request<textarea name="request" required rows="6"></textarea></label>
+      <label class="check"><input type="checkbox" name="share"> Share with the prayer team</label>
+      <button class="button" type="submit">Submit request</button><p id="prayerStatus" class="form-status" role="status"></p>
+    </form></section>
+  </template>
+
+  <template id="directoryTemplate">
+    <section class="page-head"><p class="eyebrow">Our family</p><h1>Church Directory</h1></section>
+    <section class="section narrow"><input id="directorySearch" class="search" placeholder="Search leaders or departments"><div id="directoryList" class="stack-list"></div></section>
+  </template>
+
+  <template id="liveTemplate">
+    <section class="page-head"><p class="eyebrow">Worship together</p><h1>Live Broadcast</h1></section>
+    <section class="section narrow"><div class="live-placeholder"><span>LIVE</span><h2>No broadcast configured</h2><p>Add the church’s approved YouTube, Facebook, or streaming link.</p></div></section>
+  </template>
+
+  <template id="visitTemplate">
+    <section class="page-head"><p class="eyebrow">Come worship with us</p><h1>Visit Voi Central</h1></section>
+    <section class="section visit-grid">
+      <article class="info-card"><h2>Service times</h2><p><strong>Saturday Sabbath Services</strong><br>Sabbath School — 8:30 AM<br>Divine Service — 11:00 AM</p><p class="fine">Please confirm current times with the church office.</p></article>
+      <article class="info-card"><h2>Location</h2><p>Voi, Taita Taveta County, Kenya</p><p>Exact address and directions should be confirmed with the church office.</p></article>
+    </section>
+  </template>
+
+  <template id="adminTemplate">
+    <section class="page-head"><p class="eyebrow">Church tools</p><h1>Content Admin</h1></section>
+    <section class="section narrow">
+      <form id="adminForm" class="form-card"><p>This demo stores announcements on this device only. Connect a secure CMS/backend before public publishing.</p>
+        <label>Announcement title<input name="title" required></label><label>Message<textarea name="message" required rows="4"></textarea></label>
+        <button class="button" type="submit">Add announcement</button>
+      </form><div id="adminAnnouncements" class="stack-list"></div>
+    </section>
+  </template>
+  <script src="app.js"></script>
+</body>
+</html>
